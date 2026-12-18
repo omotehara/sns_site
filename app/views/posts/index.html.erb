@@ -1,16 +1,28 @@
+
 <p style="color: green"><%= notice %></p>
 
-<% content_for :title, "Posts" %>
+<h1>投稿一覧</h1>
 
-<h1>Posts</h1>
+<%= link_to "新規投稿", new_post_path %>
 
-<div id="posts">
-  <% @posts.each do |post| %>
-    <%= render post %>
-    <p>
-      <%= link_to "Show this post", post %>
-    </p>
-  <% end %>
-</div>
+<table>
+  <thead>
+    <tr>
+      <th>タイトル</th>
+      <th>投稿内容</th>
+      <th>お気に入り数</th>
+      # <th>投稿詳細</th>
+    </tr>
+  </thead>
 
-<%= link_to "New post", new_post_path %>
+  <tbody>
+    <% @posts.each do |post| %>
+      <tr>
+        <td><%= post.title %></td>
+        <td><%= post.comment %></td>
+        <td>☆<%= post.favorites.count %></td>
+        <td><%= link_to "投稿詳細", post_path(post) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

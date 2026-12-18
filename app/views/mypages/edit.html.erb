@@ -1,2 +1,22 @@
-<h1>Mypages#edit</h1>
-<p>Find me in app/views/mypages/edit.html.erb</p>
+
+<h1>マイページ編集</h1>
+
+<%= form_with model: @user, url: mypages_update_path, method: :patch do |f| %>
+
+  <div>
+    <p><%= f.label :name, "名前" %></p>
+    <%= f.text_field :name %>
+  </div>
+
+  <div>
+    <p><%= f.label :content, "自己紹介" %></p>
+    <%= f.text_area :content %>
+  </div>
+
+  <div>
+    <%= f.submit "更新する" %>
+  </div>
+
+<% end %>
+
+<%= link_to "マイページに戻る", mypages_show_path %>

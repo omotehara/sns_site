@@ -1,18 +1,29 @@
 
 class ApplicationController < ActionController::Base
-  # Only allow modern browsers supporting webp images, web push, import maps, CSS nesting, and CSS :has.
+  # モダンなブラウザのみ許可
   allow_browser versions: :modern
 
-  # Changes to the importmap will invalidate the etag for responses
+  # Importmapの変更を検知
   stale_when_importmap_changes
 
-  # Deviseで追加のユーザー情報を登録・編集できるようにする
+  # Deviseの追加情報を許可する
   before_action :configure_permitted_parameters, if: :devise_controller?
 
   protected
 
-  def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:sign_up, keys: [:name, :content])
-    devise_parameter_sanitizer.permit(:account_update, keys: [:name, :content])
+  # 新規登録・アカウント編集で使える項目
+def configure_permitted_parameters
+  devise_parameter_sanitizer.permit(:sign_up, keys: [:name, :email, :content])
+  devise_parameter_sanitizer.permit(:account_update, keys: [:name, :email, :content])
+end
+
+  # ログイン後の移動先
+  def after_sign_in_path_for(resource)
+    mypages_show_path
+  end
+
+  # ログアウト後の移動先
+  def after_sign_out_path_for(resource_name)
+    root_path
   end
 end

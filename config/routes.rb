@@ -1,12 +1,10 @@
 
 Rails.application.routes.draw do
+  # トップページ
+  root "homes#top"
+
   # Deviseのログイン・新規登録
   devise_for :users
-
-  # トップページ（ログイン画面）
-  devise_scope :user do
-    root to: "devise/sessions#new"
-  end
 
   # マイページ
   get "mypages/show", to: "mypages#show", as: :mypages_show
@@ -14,8 +12,8 @@ Rails.application.routes.draw do
   patch "mypages/update", to: "mypages#update", as: :mypages_update
 
   # 投稿・お気に入り
-  resources :posts
-  resources :favorites
+  resources :posts, only: [:index, :show, :new, :create, :destroy]
+  resources :favorites, only: [:create, :destroy]
 
   # ヘルスチェック
   get "up" => "rails/health#show", as: :rails_health_check

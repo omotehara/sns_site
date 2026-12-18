@@ -1,10 +1,42 @@
+
 <p style="color: green"><%= notice %></p>
 
-<%= render @post %>
+<h1>投稿詳細</h1>
 
 <div>
-  <%= link_to "Edit this post", edit_post_path(@post) %> |
-  <%= link_to "Back to posts", posts_path %>
+  <p>
+    <strong>タイトル：</strong>
+    <%= @post.title %>
+  </p>
 
-  <%= button_to "Destroy this post", @post, method: :delete %>
+  <p>
+    <strong>投稿内容：</strong>
+    <%= @post.comment %>
+  </p>
+
+  <p>
+    <strong>投稿者：</strong>
+    <%= @post.user.name %>
+  </p>
+
+  <p>
+    ☆<%= @post.favorites.count %> お気に入り
+  </p>
+
+  <% favorite = current_user.favorites.find_by(post_id: @post.id) %>
+
+  <% if favorite %>
+    <%= button_to "お気に入り解除", favorite_path(favorite), method: :delete %>
+  <% else %>
+    <%= button_to "お気に入り登録", favorites_path(post_id: @post.id), method: :post %>
+  <% end %>
 </div>
+
+<div>
+  <% if @post.user == current_user %>
+    <%= button_to "投稿を削除", @post, method: :delete %>
+  <% end %>
+
+  <%= link_to "投稿一覧に戻る", posts_path %>
+</div>
+pp/models/user.rb
